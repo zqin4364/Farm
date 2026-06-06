@@ -1,0 +1,14 @@
+.cursor/
+.idea/
+
+**/__pycache__/
+**/.vscode/
+*.pyc
+*.pkl
+*.pt
+*.pth
+
+/FarmEnv/results/
+/FarmEnv/records/
+/FarmEnv/legacy/
+/FarmEnv/test/

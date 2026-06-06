@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="950" viewBox="0 0 1600 950" role="img" aria-labelledby="title desc">
+  <title id="title">FarmEnv multi-agent irrigation scenario diagram</title>
+  <desc id="desc">Scenario diagram for a multi-agent farm environment where RL agents request irrigation, a centralized coordinator allocates limited water, and field, soil, crop, and weather dynamics return observations and rewards.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#344054"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#147A55"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#175CD3"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#101828" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .bg { fill: #F7F9FC; }
+      .title { font-family: Inter, Arial, sans-serif; font-size: 34px; font-weight: 800; fill: #101828; }
+      .subtitle { font-family: Inter, Arial, sans-serif; font-size: 18px; fill: #475467; }
+      .section { font-family: Inter, Arial, sans-serif; font-size: 18px; font-weight: 800; fill: #101828; }
+      .label { font-family: Inter, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #101828; }
+      .small { font-family: Inter, Arial, sans-serif; font-size: 14px; fill: #475467; }
+      .tiny { font-family: Inter, Arial, sans-serif; font-size: 12px; fill: #667085; }
+      .box { fill: #FFFFFF; stroke: #D0D5DD; stroke-width: 2; rx: 8; filter: url(#shadow); }
+      .boxBlue { fill: #EFF6FF; stroke: #84ADFF; stroke-width: 2; rx: 8; filter: url(#shadow); }
+      .boxGreen { fill: #ECFDF3; stroke: #73E2A3; stroke-width: 2; rx: 8; filter: url(#shadow); }
+      .boxAmber { fill: #FFFAEB; stroke: #FEC84B; stroke-width: 2; rx: 8; filter: url(#shadow); }
+      .boxRose { fill: #FFF1F3; stroke: #FDA4AF; stroke-width: 2; rx: 8; filter: url(#shadow); }
+      .pill { fill: #FFFFFF; stroke: #D0D5DD; stroke-width: 1.5; rx: 16; }
+      .arrow { fill: none; stroke: #344054; stroke-width: 3; marker-end: url(#arrow); }
+      .arrowBlue { fill: none; stroke: #175CD3; stroke-width: 3; marker-end: url(#arrowBlue); }
+      .arrowGreen { fill: none; stroke: #147A55; stroke-width: 3; marker-end: url(#arrowGreen); }
+      .dash { fill: none; stroke: #98A2B3; stroke-width: 2.5; stroke-dasharray: 8 8; marker-end: url(#arrow); }
+      .water { fill: #D1E9FF; stroke: #2E90FA; stroke-width: 2; }
+      .soil { fill: #D9B08C; stroke: #8B5E34; stroke-width: 2; }
+      .crop { stroke: #16803C; stroke-width: 5; stroke-linecap: round; fill: none; }
+      .leaf { fill: #32D583; stroke: #16803C; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="950"/>
+  <text class="title" x="80" y="70">FarmEnv Scenario: Multi-Agent Irrigation Under Limited Water</text>
+  <text class="subtitle" x="80" y="104">Each agent manages one field. Policies request water, a centralized coordinator allocates the shared pool, and daily weather-soil-crop dynamics generate observations and rewards.</text>
+
+  <rect class="boxBlue" x="70" y="165" width="330" height="330"/>
+  <text class="section" x="100" y="205">Decision Layer</text>
+  <text class="label" x="100" y="247">RL policy</text>
+  <text class="small" x="100" y="276">Algorithms: MAPPO / IPPO</text>
+  <text class="small" x="100" y="304">Policy mode: shared or separate</text>
+  <text class="small" x="100" y="332">Default agents: 2</text>
+  <rect class="pill" x="100" y="365" width="250" height="42"/>
+  <text class="small" x="120" y="391">Action: requested water</text>
+  <text class="tiny" x="120" y="425">Box[0, max_daily_water]</text>
+  <text class="tiny" x="120" y="452">One request per field per day</text>
+
+  <rect class="boxAmber" x="505" y="165" width="300" height="330"/>
+  <text class="section" x="535" y="205">Resource Coordinator</text>
+  <text class="label" x="535" y="247">Shared water pool</text>
+  <text class="small" x="535" y="276">Tracks remaining seasonal water</text>
+  <text class="small" x="535" y="304">Clips each request by daily limit</text>
+  <text class="small" x="535" y="332">Scales requests if demand exceeds stock</text>
+  <rect class="water" x="555" y="372" width="200" height="70" rx="8"/>
+  <path d="M555 405 C590 390, 620 420, 655 405 C690 390, 720 420, 755 405 L755 442 L555 442 Z" fill="#53B1FD" opacity="0.55"/>
+  <text class="small" x="588" y="401">remaining water</text>
+  <text class="tiny" x="594" y="428">allocation factor</text>
+
+  <rect class="boxGreen" x="915" y="150" width="585" height="460"/>
+  <text class="section" x="945" y="190">Farm Environment</text>
+  <text class="small" x="945" y="220">PettingZoo ParallelEnv; episode length: 365 days; region config drives farm, soil, crop, and weather parameters.</text>
+
+  <rect class="box" x="955" y="250" width="225" height="280"/>
+  <text class="label" x="985" y="285">Field 0</text>
+  <rect class="soil" x="995" y="425" width="145" height="45" rx="5"/>
+  <path class="crop" d="M1068 423 L1068 355"/>
+  <ellipse class="leaf" cx="1048" cy="378" rx="26" ry="12" transform="rotate(-25 1048 378)"/>
+  <ellipse class="leaf" cx="1089" cy="363" rx="28" ry="12" transform="rotate(28 1089 363)"/>
+  <text class="small" x="985" y="317">Soil bucket model</text>
+  <text class="small" x="985" y="345">Crop growth stages</text>
+  <text class="tiny" x="985" y="493">state: soil water, stage, yield</text>
+
+  <rect class="box" x="1235" y="250" width="225" height="280"/>
+  <text class="label" x="1265" y="285">Field 1</text>
+  <rect class="soil" x="1275" y="425" width="145" height="45" rx="5"/>
+  <path class="crop" d="M1348 423 L1348 355"/>
+  <ellipse class="leaf" cx="1328" cy="378" rx="26" ry="12" transform="rotate(-25 1328 378)"/>
+  <ellipse class="leaf" cx="1369" cy="363" rx="28" ry="12" transform="rotate(28 1369 363)"/>
+  <text class="small" x="1265" y="317">Soil bucket model</text>
+  <text class="small" x="1265" y="345">Crop growth stages</text>
+  <text class="tiny" x="1265" y="493">state: soil water, stage, yield</text>
+
+  <rect class="box" x="1070" y="555" width="315" height="115"/>
+  <text class="label" x="1100" y="590">Weather generator</text>
+  <text class="small" x="1100" y="620">Wet/dry Markov chain</text>
+  <text class="small" x="1100" y="647">Rainfall gamma distribution, seasonal temperature</text>
+  <circle cx="1328" cy="592" r="24" fill="#FEC84B" stroke="#F79009" stroke-width="2"/>
+  <path d="M1290 638 C1305 620, 1346 620, 1360 638" fill="none" stroke="#53B1FD" stroke-width="5" stroke-linecap="round"/>
+
+  <rect class="boxRose" x="475" y="665" width="380" height="175"/>
+  <text class="section" x="505" y="705">Reward Signal</text>
+  <text class="small" x="505" y="738">Daily growth reward</text>
+  <text class="small" x="505" y="766">minus water, labor, and runoff costs</text>
+  <text class="small" x="505" y="794">plus harvest bonus; death penalty if crop fails</text>
+  <text class="tiny" x="505" y="824">Used for PPO-style actor/critic updates</text>
+
+  <rect class="box" x="70" y="665" width="310" height="175"/>
+  <text class="section" x="100" y="705">Observation Flow</text>
+  <text class="small" x="100" y="738">Local actor obs:</text>
+  <text class="tiny" x="100" y="765">weather + own field + one-hot id</text>
+  <text class="tiny" x="100" y="790">+ last request/allocation</text>
+  <text class="small" x="100" y="820">Shared critic state:</text>
+  <text class="tiny" x="100" y="845">weather + water pool + all fields</text>
+
+  <path class="arrowBlue" d="M400 315 C445 315, 455 315, 505 315"/>
+  <text class="tiny" x="418" y="295">water requests</text>
+  <path class="arrowBlue" d="M805 315 C850 315, 865 315, 915 315"/>
+  <text class="tiny" x="825" y="295">allocated water</text>
+  <path class="arrowGreen" d="M1205 610 C1155 720, 935 750, 855 750"/>
+  <text class="tiny" x="970" y="730">growth, costs, terminal events</text>
+  <path class="dash" d="M915 485 C790 590, 530 675, 380 745"/>
+  <text class="tiny" x="590" y="625">observations and shared state</text>
+  <path class="dash" d="M475 755 C405 735, 390 720, 380 710"/>
+  <path class="arrow" d="M225 665 C205 585, 205 545, 225 495"/>
+  <text class="tiny" x="235" y="590">next day policy input</text>
+  <path class="arrowGreen" d="M1225 555 C1220 525, 1215 510, 1180 485"/>
+  <path class="arrowGreen" d="M1225 555 C1230 525, 1260 510, 1275 485"/>
+  <text class="tiny" x="1135" y="542">rainfall and temperature</text>
+
+  <rect x="75" y="885" width="1450" height="34" rx="8" fill="#EAECF0"/>
+  <text class="tiny" x="95" y="907">Code mapping: FarmEnv/config.py sets algorithm, rollout, episode, policy, and agent defaults; FarmEnv/envs/farm/env/env.py implements reset/step, observations, coordinator allocation, and rewards.</text>
+</svg>
